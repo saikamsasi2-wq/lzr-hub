@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LZR WEB</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: red;
+    text-align: center;
+}
+
+h1 {
+    color: red;
+    margin: 20px 0;
+    text-shadow: 0 0 10px red;
+}
+
+.box {
+    border: 2px solid red;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px auto;
+    width: 300px;
+    box-shadow: 0 0 15px red;
+}
+
+#timer {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+#period, #result {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.tg-link {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #00afff;
+    text-decoration: none;
+    font-weight: bold;
+}
+.tg-link:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<h1>LZR WEB 🕸️</h1>
+
+<div class="box">
+    <div>Period Number:</div>
+    <div id="period">Loading...</div>
+</div>
+
+<div class="box">
+    <div>Timer:</div>
+    <div id="timer">00:00</div>
+</div>
+
+<div class="box">
+    <div>Result:</div>
+    <div id="result">BIG</div>
+</div>
+
+<a class="tg-link" href="https://t.me/LZR_HUB" target="_blank">@LZR_HUB</a>
+
+<script>
+function updateTimer() {
+    const now = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+    );
+
+    const seconds = now.getSeconds();
+    const remainingSeconds = 60 - seconds;
+
+    // Current hour and minute
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
+
+    // Start time 5:29 AM
+    const startHour = 5;
+    const startMinute = 29;
+
+    // Elapsed minutes since 5:29 AM
+    let elapsedMinutes = (currentHour * 60 + currentMinute) - (startHour * 60 + startMinute);
+    if (elapsedMinutes < 0) elapsedMinutes = 0;
+
+    // Period number: yyyyMMdd100001xxxx
+    const formattedDate = now.getFullYear().toString() +
+                          String(now.getMonth()+1).padStart(2,'0') +
+                          String(now.getDate()).padStart(2,'0');
+    const periodNumber = formattedDate + "100001" + String(elapsedMinutes).padStart(4,'0');
+
+    document.getElementById("period").innerText = periodNumber;
+    document.getElementById("timer").innerText = `00:${String(remainingSeconds).padStart(2,'0')}`;
+
+    // BIG / SMALL
+    const result = elapsedMinutes % 2 === 0 ? "BIG" : "SMALL";
+    document.getElementById("result").innerText = result;
+}
+
+// Update every second
+setInterval(updateTimer, 1000);
+updateTimer();
+</script>
+
+</body>
+</html>
